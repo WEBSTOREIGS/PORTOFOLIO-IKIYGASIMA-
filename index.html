@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IKIY GASIMA | PROFESSIONAL DEV HUB</title>
+    <!-- Tailwind CDN Kecepatan Tinggi -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-core { animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        
+        /* Video Background Audio System dengan loop berulang-ulang */
+        .video-bg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -2;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        /* Overlay transparan merah-hitam agar teks terbaca tajam tanpa kotak penghalang */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(5, 5, 5, 0.85) 0%, rgba(20, 0, 5, 0.7) 100%);
+            z-index: -1;
+        }
+
+        /* Audio Unmute Overlay System (Sistem Matang Lolos Proteksi Browser) */
+        #audio-trigger {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 5, 0.98);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(12px);
+            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Sistem Transparansi Total Tanpa Kotak Tegas */
+        .transparent-section {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        .gradient-red-dark {
+            background: linear-gradient(135deg, #ff003c 0%, #b3002a 50%, #660018 100%);
+        }
+
+        /* Fix CSS Switch Toggle Animasi Sempurna */
+        .switch-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #1c1c1e;
+            border: 1px solid #3a3a3c;
+            transition: .3s;
+            border-radius: 9999px;
+        }
+        .switch-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 2px;
+            background-color: #ff003c;
+            transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 0, 60, 0.8);
+        }
+        .switch-input:checked + .switch-slider {
+            background-color: #050505;
+            border-color: #00ff66;
+        }
+        .switch-input:checked + .switch-slider:before {
+            transform: translateX(20px);
+            background-color: #00ff66;
+            box-shadow: 0 0 12px #00ff66;
+        }
+    </style>
+</head>
+<body class="bg-[#050505] text-zinc-200 font-sans antialiased selection:bg-red-600 selection:text-white">
+
+    <!-- Anti-Block Audio Trigger System -->
+    <div id="audio-trigger">
+        <p class="mb-6 font-black tracking-[0.3em] text-[#ff003c] text-xs uppercase">INITIALIZING SYSTEM</p>
+        <button class="px-10 py-4 font-black text-sm text-white gradient-red-dark rounded-full cursor-pointer tracking-[0.15em] uppercase transition-all duration-300 hover:scale-105 shadow-[0_0_25px_rgba(255,0,60,0.5)] hover:shadow-[0_0_35px_rgba(255,0,60,0.8)]" onclick="initPortfolio()">
+            ENTER PORTFOLIO
+        </button>
+    </div>
+
+    <!-- Background Video System - Otomatis Play Berulang-ulang dengan loop -->
+    <video class="video-bg" id="bg-video" loop muted playsinline>
+        <source src="kuro.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+
+    <!-- Mobile-First Layout Optimization (Pas Banget di Layar HP) -->
+    <div class="max-w-md mx-auto px-5 py-6 space-y-8 min-h-screen flex flex-col justify-between">
+        
+        <!-- ========================================== -->
+        <!-- HEADER: BRANDING CLEAN IKIY GASIMA         -->
+        <!-- ========================================== -->
+        <header class="text-center pt-4 animate-core flex flex-col items-center">
+            <!-- Profile Section Lingkaran Video Intro -->
+            <div class="relative mb-5">
+                <video class="w-[130px] h-[130px] rounded-full object-cover border-4 border-[#ff003c] shadow-[0_0_25px_rgba(255,0,60,0.5)]" autoplay loop muted playsinline>
+                    <source src="intro.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="inline-block px-4 py-1 rounded-full bg-red-950/40 border border-red-500/30 text-red-400 text-[9px] font-black tracking-[0.3em] uppercase mb-3">
+                Tech Developer & Engineer
+            </div>
+            <h1 class="text-3xl font-black tracking-tighter text-white uppercase">
+                IKIY <span class="text-transparent bg-clip-text gradient-red-dark">GASIMA</span>
+            </h1>
+            <p class="text-zinc-500 text-[11px] font-bold tracking-widest uppercase mt-1.5">
+                IKIYGASIMA STORE DEVELOPMENT
+            </p>
+        </header>
+
+        <!-- ========================================== -->
+        <!-- SECTION: DATA PROJECT YANG SUDAH BERES / DONE -->
+        <!-- ========================================== -->
+        <section class="grid grid-cols-2 gap-4 animate-core transparent-section" style="animation-delay: 0.1s;">
+            <div class="p-4 rounded-2xl border-l-2 border-l-[#ff003c] bg-transparent">
+                <span class="block text-2xl font-black text-white tracking-tight">12</span>
+                <span class="text-[9px] text-zinc-400 font-bold uppercase tracking-wider block mt-0.5">Mount Done</span>
+            </div>
+            <div class="p-4 rounded-2xl border-l-2 border-l-red-700 bg-transparent">
+                <span class="block text-2xl font-black text-[#ff003c] tracking-tight">6</span>
+                <span class="text-[9px] text-zinc-400 font-bold uppercase tracking-wider block mt-0.5">Club Done</span>
+            </div>
+            <div class="p-4 rounded-2xl border-l-2 border-l-red-600 col-span-2 text-center bg-transparent">
+                <span class="block text-2xl font-black text-white tracking-tight">43</span>
+                <span class="text-[9px] text-zinc-400 font-bold uppercase tracking-wider block mt-0.5">Skrip Done</span>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION: PENJELASAN BISNIS SUPER BANYAK    -->
+        <!-- ========================================== -->
+        <section class="p-2 space-y-6 animate-core transparent-section" style="animation-delay: 0.2s;">
+            
+            <!-- Tentang Kami -->
+            <div>
+                <h2 class="text-lg font-black tracking-tight text-white mb-2 uppercase flex items-center gap-2">
+                    <span class="w-1.5 h-4 gradient-red-dark rounded-full inline-block"></span>
+                    Halo Bro! Kenalan Sama Gasima Store
+                </h2>
+                <p class="text-zinc-400 text-xs leading-relaxed text-justify">
+                    Kalau lo lagi nyari developer yang gak cuma sekadar ngetik baris kode asal jadi, tapi benar-benar mikirin matangnya sebuah arsitektur, lo udah di tempat yang pas banget[span_4](start_span)[span_4](end_span)! Di sini gue ngerjain semuanya dengan dedikasi penuh dan standar tinggi[span_5](start_span)[span_5](end_span). Fokus utama gue ada pada fungsionalitas murni, keamanan logika data, serta performa eksekusi yang luar biasa lancar tanpa bug tumpang tidur maupun lag parah[span_6](start_span)[span_6](end_span)[span_7](start_span)[span_7](end_span).
+                </p>
+            </div>
+
+            <hr class="border-zinc-900/50" />
+
+            <!-- Kenapa Harus Pilih Ikiy Gasima? -->
+            <div class="space-y-4">
+                <h3 class="text-[10px] font-black uppercase tracking-widest text-[#ff003c]">Kenapa Kualitas Kode Gue Beda?</h3>
+                
+                <!-- Poin 1: Profesionalisme Murni Mandiri -->
+                <div class="flex items-start gap-3">
+                    <div class="p-2 rounded-xl bg-red-950/30 border border-red-500/20 text-[#ff003c] text-sm mt-0.5">⚙️</div>
+                    <div>
+                        <h4 class="font-extrabold text-xs text-white uppercase tracking-wider">Fokus Penuh & Pengerjaan Steril</h4>
+                        <p class="text-[11px] text-zinc-400 leading-normal mt-1 text-justify">
+                            Gue gak menggunakan sistem pengerjaan saat live streaming. Kenapa? Karena menurut gue, membangun sebuah logika sistem yang matang itu butuh konsentrasi tingkat tinggi yang steril dari distraksi luar. Setiap baris algoritma gue bedah sendiri secara mendalam untuk memastikan kestabilan performa jangka panjang.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Poin 2: Arsitektur Berkelas Jangka Panjang -->
+                <div class="flex items-start gap-3">
+                    <div class="p-2 rounded-xl bg-red-950/30 border border-red-500/20 text-[#ff003c] text-sm mt-0.5">🛠️</div>
+                    <div>
+                        <h4 class="font-extrabold text-xs text-white uppercase tracking-wider">Kematangan Engine & Error Handling</h4>
+                        <p class="text-[11px] text-zinc-400 leading-normal mt-1 text-justify">
+                            Setiap logic yang dibuat selalu melewati perencanaan ketat[span_8](start_span)[span_8](end_span). Mulai dari struktur penanganan error (error handling), penataan database yang aman, hingga optimasi ekstrim agar program berjalan sangat enteng, bahkan ketika diakses lewat spesifikasi perangkat mobile yang rendah sekalipun[span_9](start_span)[span_9](end_span)[span_10](start_span)[span_10](end_span).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Poin 3: Detail Jelas Tentang GASIMA STORE -->
+                <div class="flex items-start gap-3 border-2 border-red-500/30 p-3 rounded-2xl bg-red-950/10">
+                    <div class="p-2 rounded-xl bg-[#ff003c] text-white text-sm mt-0.5">🛒</div>
+                    <div>
+                        <h4 class="font-extrabold text-xs text-red-400 uppercase tracking-wider">GASIMA STORE PLATFORM</h4>
+                        <p class="text-[11px] text-zinc-300 leading-normal mt-1 text-justify">
+                            Semua standar kualitas kerja gila-gilaan ini gue terapkan langsung di ekosistem digital **GASIMA STORE**. Ini adalah platform ekosistem marketplace terintegrasi yang gue bangun untuk menyediakan berbagai produk digital, layanan kustom, dan otomasi berkinerja tinggi yang siap pakai tanpa ribet.
+                        </p>
+                        <p class="text-[11px] text-red-400 font-semibold mt-1.5 text-justify">
+                            💡 Garansi Sistem Bersih: Semua produk digital yang dideploy ke store kami dijamin melewati verifikasi arsitektur yang matang. Tidak ada kode sampah, tidak ada memory leak, dan siap di-scale ke level yang lebih masif kapan pun lo butuh!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-zinc-900/50" />
+
+            <!-- Eksplorasi Tanpa Batas -->
+            <div>
+                <h3 class="text-[10px] font-black uppercase tracking-widest text-[#ff003c] mb-2">Eksplorasi Tanpa Batas</h3>
+                <p class="text-zinc-400 text-[11px] leading-relaxed text-justify">
+                    Dunia pengembangan teknologi itu jalan cepet banget[span_11](start_span)[span_11](end_span). Makanya, gue gak pernah berhenti buat adaptasi dan bongkar pasang logika baru[span_12](start_span)[span_12](end_span). Apapun kebutuhan platform digital atau otomatisasi logic kompleks yang lo mau, ekosistem kerja gue selalu siap merakitnya menjadi sistem yang tangguh, solid, dan unbreakable[span_13](start_span)[span_13](end_span)!
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- FOOTER: FLOATING TOGGLE LIHAT PRODUK       -->
+        <!-- ========================================== -->
+        <footer class="sticky bottom-6 w-full pt-2 animate-core" style="animation-delay: 0.3s;">
+            <div class="p-3 rounded-3xl border border-red-500/30 bg-black/95 shadow-[0_10px_30px_rgba(0,0,0,0.9)]">
+                <!-- Togel Switch Otomatis Berpindah Ke Gasima Store -->
+                <div class="w-full py-3 px-5 rounded-2xl bg-[#0a0a0c] border border-zinc-800 flex items-center justify-between">
+                    <span class="text-[10px] font-black tracking-[0.15em] text-white uppercase" id="toggle-text">
+                        LIHAT PRODUK GASIMA STORE
+                    </span>
+                    
+                    <!-- Switch Custom System Fixed (No Blur Bug) -->
+                    <label class="relative inline-block w-12 h-6 flex-shrink-0">
+                        <input type="checkbox" id="product-toggle" class="switch-input opacity-0 w-0 h-0" onchange="redirectSystem(this)">
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="text-center mt-3">
+                    <p class="text-[8px] text-zinc-600 font-bold tracking-widest uppercase">
+                        © 2026 GASIMA STORE • Professional Tech System Ecosystem
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        const bgVideo = document.getElementById('bg-video');
+        const audioTrigger = document.getElementById('audio-trigger');
+
+        // Fungsi inisialisasi portfolio saat user klik tombol masuk
+        function initPortfolio() {
+            audioTrigger.style.opacity = '0';
+            setTimeout(() => {
+                audioTrigger.style.display = 'none';
+            }, 600);
+
+            // Menjalankan video background secara otomatis, loop berulang-ulang, sekaligus memaksa audio menyala (Unmute)
+            bgVideo.muted = false;
+            bgVideo.play().catch(error => {
+                console.log("Proteksi browser aktif, memainkan video dalam mode fallback senyap:", error);
+                bgVideo.muted = true;
+                bgVideo.play();
+            });
+        }
+
+        // Sistem Auto Redirect Toggle yang Matang
+        function redirectSystem(toggle) {
+            const label = document.getElementById('toggle-text');
+            
+            if(toggle.checked) {
+                label.innerText = "REDIRECTING TO STORE...";
+                label.style.color = "#00ff66";
+                
+                // Delay transisi 600ms yang mulus sebelum dialihkan secara otomatis ke web store target
+                setTimeout(() => {
+                    window.location.href = "https://webstoreigs.github.io/GASIMA-STOREE/";
+                }, 600);
+            }
+        }
+    </script>
+</body>
+</html>
