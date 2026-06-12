@@ -1,0 +1,2 @@
+# PORTOFOLIO-IKIYGASIMA-
+gasima store 
